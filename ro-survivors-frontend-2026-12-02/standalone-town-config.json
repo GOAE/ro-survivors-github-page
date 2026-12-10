@@ -1,5 +1,5 @@
 {
-  "supabaseUrl": "https://roserver.xeonlabs.net",
+  "supabaseUrl": "https://ro.xeonlabs.net",
   "publishableKey": "sb_publishable_GipzhP-6N6as-mxHtWwe29_kuYPg_rf",
   "room": "ro-survivors-south-gate-v1",
   "roomsUrl": "wss://roserver.xeonlabs.net/town-rooms/v1",
