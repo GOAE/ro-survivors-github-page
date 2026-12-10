@@ -1,5 +1,5 @@
 {
-  "supabaseUrl": "https://rosurvivorsserver.xeonlabs.net",
+  "supabaseUrl": "https://rosurvivorschat.xeonlabs.net",
   "publishableKey": "sb_publishable_GipzhP-6N6as-mxHtWwe29_kuYPg_rf",
   "room": "ro-survivors-south-gate-v1",
   "roomsUrl": "wss://rosurvivorstown.xeonlabs.net/town-rooms/v1",
@@ -8,8 +8,8 @@
     "publicKey": {
       "kty": "EC",
       "crv": "P-256",
-      "x": "ylw3E1whv7JDv-DMvkSAhsisaxI9fgdSea45-DAJcpg",
-      "y": "HTiX9SP57KILUDreJu1jzsxdzRUnaf3KP3R1-d_Po4w"
+      "x": "FbnuISyO6ocT2tVtZYHnneveLywiHb_sK4lb4vdnmTs",
+      "y": "ZZlsgNQDjabfrAy5cbSRAzwyzg1LoCi3W-QI3PE94IM"
     }
   }
 }
