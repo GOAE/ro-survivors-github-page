@@ -15,6 +15,7 @@ import { verifyPyramidModifiers } from "./pyramid-modifier-browser.mjs";
 import { verifyPyramidAssets } from "./pyramid-assets-browser.mjs";
 import { verifyPyramidNativeCombat } from "./pyramid-native-combat-browser.mjs";
 import { verifyPyramidSkillSafety } from "./pyramid-skill-safety-browser.mjs";
+import { verifyPyramidDashWalls } from "./pyramid-dash-walls-browser.mjs";
 import { verifyPyramidBoundaryResources } from "./pyramid-boundary-resources-browser.mjs";
 import { verifyPyramidStatusPull } from "./pyramid-status-pull-browser.mjs";
 import { verifyPyramidPlayerContinuity } from "./pyramid-player-continuity-browser.mjs";
@@ -343,6 +344,7 @@ try {
   report.diagnostics=true;
   report.combat=[];
   const classes=await page.evaluate(()=>{const t=window.__roTest;return [...t.classes(),...t.Wt.filter(j=>j.tier==='extended').map(j=>({id:j.id,skills:(t.Rc[j.id]??t.ug[j.id]??[]).filter(id=>t.we[id]?.create)}))]});
+  // Taekwon 5, Ninja 5 and Gunslinger 6 drawn from the start; Ninja learns Mirror Image from a talent.
   assert.equal(classes.slice(14).reduce((n,j)=>n+j.skills.length,0),16);
   for(const job of classes) {
     const outcome=await page.evaluate(async job=>{
@@ -391,10 +393,12 @@ try {
 
   report.pyramidPartyFlow=await verifyPyramidPartyFlow(page);
   report.orcVillagePartyFlow=await verifyPyramidPartyFlow(page,"orc_village");
+  report.labyrinthPartyFlow=await verifyPyramidPartyFlow(page,"labyrinth");
   report.pyramidPlayerContinuity=await verifyPyramidPlayerContinuity(page);
   report.pyramidStatusPull=await verifyPyramidStatusPull(page);
   report.pyramidBoundaryResources=await verifyPyramidBoundaryResources(page);
   report.pyramidSkillSafety=await verifyPyramidSkillSafety(page);
+  report.pyramidDashWalls=await verifyPyramidDashWalls(page);
   report.pyramidNativeCombat=await verifyPyramidNativeCombat(page);
   report.pyramidAssets=await verifyPyramidAssets(page);
   report.pyramidModifiers=await verifyPyramidModifiers(page);
