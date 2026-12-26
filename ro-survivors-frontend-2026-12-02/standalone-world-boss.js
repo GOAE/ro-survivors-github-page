@@ -135,7 +135,7 @@ const BOSS_TEXT = {
       text("Phreeoni aparece en el claro central al entrar.", "Phreeoni appears in the central clearing as soon as you enter.", "進場即在沙漠中央的空地迎戰皮里恩。", "Phreeoni aparece na clareira central assim que você entra.", "入場と同時に砂漠中央の広場にフリオニが出現します。"),
       world ? text("Todos luchan en el mismo mapa contra el mismo Phreeoni.", "Everyone fights the same Phreeoni on one map.", "大家在同一張地圖打同一隻皮里恩。", "Todos enfrentam o mesmo Phreeoni no mesmo mapa.", "全員が同じマップで同じフリオニと戦います。")
         : text("Cada jugador o grupo lucha en su propio mapa contra su propio Phreeoni.", "Each player or party fights their own Phreeoni on their own map.", "單人或組隊，在自己的地圖各打各的皮里恩。", "Cada jogador ou grupo enfrenta seu próprio Phreeoni em seu próprio mapa.", "ソロまたはパーティごとに、専用マップで専用のフリオニと戦います。"),
-      text("Cuando abre la boca te aspira. Golpéala de frente para hacer más daño y atragantarlo, y aléjate de la zona roja antes de que muerda.", "When he opens his mouth he sucks you in. Hit it from the front for extra damage and to choke him, and leave the red area before he bites.", "他張口時會把人吸過去。從正面打嘴巴傷害更高，打夠了他會噎住；咬下前一定要離開紅色範圍。", "Quando ele abre a boca, suga você. Ataque-a de frente para causar mais dano e fazê-lo engasgar, e saia da área vermelha antes da mordida.", "口を開けると吸い込まれます。正面から口を攻撃するとダメージが増え、十分に与えるとのどに詰まります。噛みつく前に赤い範囲から離れてください。"),
+      text("Cuando abre la boca te aspira. Golpéala de frente para hacer más daño y aléjate de la zona roja antes de que muerda. ¡Cuidado con la petrificación! Sal del círculo en cuanto aparezca a tus pies.", "When he opens his mouth he sucks you in. Hit it from the front for extra damage, and leave the red area before he bites. Beware of Petrify: leave the circle as soon as it appears under you.", "他張口時會把人吸過去。從正面打嘴巴傷害更高，但咬下前一定要離開紅色範圍。小心石化，腳下出現圓圈就快走出去。", "Quando ele abre a boca, suga você. Ataque-a de frente para causar mais dano e saia da área vermelha antes da mordida. Cuidado com Petrificar: saia do círculo assim que ele aparecer sob você.", "口を開けると吸い込まれます。正面から口を攻撃するとダメージが増えます。噛みつく前に赤い範囲から離れてください。石化に注意：足元に円が出たらすぐ外へ出ましょう。"),
       text("Mientras quede vida compartida, Phreeoni se entierra y se recupera al vaciarse su barra.", "While shared HP remains, emptying Phreeoni’s own bar makes him burrow and recover.", "全服血量歸零前，打空皮里恩的血條會讓他鑽進沙裡回滿。", "Enquanto houver vida compartilhada, Phreeoni se enterra e se recupera quando a barra dele esvazia.", "全体HPが残っている間は、フリオニのHPがゼロになると砂に潜って全回復します。"),
       text("Cada vez que se entierra, deja un cofre con objetos que solo duran esta partida.", "Each burrow drops a chest. Its items last only for this run.", "皮里恩每次鑽沙都會掉落一個寶箱，開箱抽到的道具僅限本場使用。", "Cada vez que Phreeoni se enterra, deixa um baú com itens que só valem nesta partida.", "砂に潜るたびに宝箱を1個落とします。中のアイテムは今回の戦闘でのみ使えます。"),
       text(`Cada partida dura ${minutes} minutos desde su llegada; tu daño cuenta para el Phreeoni de todos.`, `Each run lasts ${minutes} minutes from his arrival; your damage counts towards everyone's Phreeoni.`, `每場從皮里恩登場起算 ${minutes} 分鐘；你的傷害會計入全服皮里恩。`, `Cada partida dura ${minutes} minutos desde a chegada dele; seu dano conta para o Phreeoni de todos.`, `1回はフリオニ出現から${minutes}分。ダメージは全員のフリオニに加算される。`),
@@ -219,7 +219,7 @@ export function createWorldBossRun({ endpoint, pid, name, job, view = null, mode
     id: runId(random), mode, pid, name, state: view, receivedAt: Date.now(), replaced: false, earned: 0, sent: 0, failures: 0, game: null, closed: false,
     // Set by the battle: seconds left in this run, and how it ended ("time",
     // "escaped", "defeated", "dead", or why the shared map let go), for the HUD and the result screen.
-    left: null, ended: null, lastHitReward: null, participation: null, rankReward: null,
+    left: null, ended: null, landedLastHit: false, lastHitReward: null, participation: null, rankReward: null,
     error: null, retryAt: 0,
     // The shared map (standalone-world-boss-arena.js) and the seat to ask for.
     arena: null, arenaSeat: null,
@@ -284,11 +284,14 @@ export function createWorldBossRun({ endpoint, pid, name, job, view = null, mode
           // retried, with the original sequence number and original damage.
           if (credited != null) run.sent += credited;
           batch = null;
-          // Only a winning report or its retry carries a private receipt.
-          const reward = answer.report?.lastHitReward;
-          if (!run.lastHitReward && run.over() === "defeated" && reward === answer.event.lastHit?.reward
-              && (reward === bossOf(mode).card || run.loot.gear.some(([id]) => id === reward))) {
-            run.lastHitReward = reward;
+          // Only the winning batch (or its retry) has this private field.
+          // A win with prizes turned off carries null. Other players see no field.
+          const reward = answer.report.lastHitReward;
+          if (run.over() === "defeated" && reward !== undefined && reward === answer.event.lastHit?.reward) {
+            run.landedLastHit = true;
+            if (!run.lastHitReward && (reward === bossOf(mode).card || run.loot.gear.some(([id]) => id === reward))) {
+              run.lastHitReward = reward;
+            }
           }
         }
         for (const listener of listeners) listener(run);
@@ -372,6 +375,7 @@ const format = n => worldBossWholePoints(n).toLocaleString("en-US");
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 const GEAR_NAMES = {
+  1219: text => text("Gladius", "Gladius", "長柄短劍", "Gládio", "グラディウス"),
   2234: text => text("Tiara", "Tiara", "后冠", "Diadema", "ティアラ"),
   2235: text => text("Corona", "Crown", "王冠", "Coroa", "王冠"),
   2248: text => text("Western Grace", "Western Grace", "牛仔帽", "Chapéu do Velho Oeste", "ウエスタングレイス"),
@@ -598,6 +602,7 @@ export function mountWorldBossHud(run, text, doc = globalThis.document) {
   };
   const render = () => {
     const event = run.state?.event, share = run.share(), over = run.over(), boss = bossText(run.mode, text);
+    hud.classList.toggle("wb-defeated", over === "defeated");
     const pool = event?.cancelled ? cancelText(text, run.mode) : over === "defeated" ? boss.defeated
       : over === "escaped" ? boss.retreated : `${boss.pool} ${Math.ceil(share * 100)}%`;
     const serverNow = (run.state?.now ?? Date.now()) + (Date.now() - run.receivedAt);
