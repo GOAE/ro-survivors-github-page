@@ -20,7 +20,7 @@ const mods = [p2p, fullarea, costumes, guide, pkArena, fieldStudy];
 
 ### 地面技能全範圍命中
 
-`fullarea` 讓暴風雪、怒雷強擊與隕石術每一擊都命中當下仍在施放範圍內的敵人。特效與擊退來源沿用隨機落點，單次傷害與攻擊次數維持原值。敵人留在範圍內會受到更多次傷害。網址加上 `?nomod=fullarea` 即可恢復原先的落點判定。
+`fullarea` 讓暴風雪、怒雷強擊、隕石術、崩裂術、雷爆術、箭矢暴雨、火炎花與尋找礦石的每一擊都命中當下在施放範圍內的敵人。特效與擊退來源沿用隨機落點，單次傷害與攻擊次數維持原值。敵人留在範圍內會受到更多次傷害。網址加上 `?nomod=fullarea` 即可恢復原先的落點判定。
 
 ### 時裝
 
@@ -122,6 +122,7 @@ const mods = [p2p, fullarea, costumes, guide, pkArena, fieldStudy];
 | 函式 | 時機 |
 | --- | --- |
 | `shot(game, fx, { parts, arrows })` | 箭矢技能建立特效時。`parts` 是原本的模型。每支箭有 `at(t)`（0 至 1 的位置）、`delay` 與 `ms`。 |
+| `arrowView(game, { from, duration, many })` | 引擎自己移動的箭，例如二連矢與箭雨散射。回傳含 `update(ms)` 的 Container，或以 `null` 沿用原本的箭。箭頭朝右。 |
 | `projectile(game, shot)` | 投射物加入戰鬥前，例如弓的普通攻擊。可以替換 `view`。 |
 | `release(game, skill)` | 普通攻擊或技能成功施放後。 |
 | `hit(game, enemy, damage, hit)` | 傷害成立後。 |

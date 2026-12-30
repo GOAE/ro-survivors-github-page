@@ -1,6 +1,6 @@
 // The browser supplies movement and cast intentions. Only the server computes
 // combat results, spends cooldowns, updates HP and settles the standings.
-import {createWarCombat,prepareCombat,combatProgress,gainPersonal,pickLoot,train,walkPace} from "./guild-war-combat.mjs";
+import {setBattleArtifact,battleArtifact,createWarCombat,prepareCombat,combatProgress,gainPersonal,pickLoot,train,walkPace} from "./guild-war-combat.mjs";
 import {WALK_START,slowDown,walkCredit,walkRate} from "./walking.mjs";
 import {existsSync,readFileSync,writeFileSync,renameSync} from "node:fs";
 import {validGuildPixels} from "../ro-survivors-frontend-2026-12-02/standalone-guild-war-emblem.js";
@@ -64,9 +64,10 @@ function migrateSeat(p,catalog){
   p.build=warBuild(job,next,gender,catalog);
   if(!p.build)throw Error("Invalid guild war seat");
 }
-function pose(a){
+function pose(a,at){
   const row=[a.id,a.x,a.y,Math.ceil(a.hp),a.face,a.respawn||0,a.life||0,a.attack||0,a.ready?1:0];
   if(a.respawn)row.push(a.deaths,a.respawnMs);
+  if(a.stunnedUntil>at)row[11]=a.stunnedUntil;
   return row;
 }
 // Damage allowance per attacker and target: a full burst, refilled per second.
@@ -212,7 +213,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     }
     return list;
   }
-  const combat=combatFactory({players,targets,level:()=>round.level,random,record,strike});
+  const combat=combatFactory({players,targets,level:()=>round.level,random,record,strike,siege:true});
   const eligible=p=>p?.ready&&!p.offline&&living(p)&&now()-p.lastPacket<=2200;
   const resuming=file&&existsSync(file);
   // Schedule edits save a full copy of the rules, including the default HP.
@@ -648,12 +649,11 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     p.x=(x+.5+[0,-1,1][slot])*CELL;
     p.y=(y+.5)*CELL;
   }
-  // A downed seat cannot move. Its last accepted position is also its
-  // revival position, even if the player reconnects after the countdown.
+  // Reviving without leaving keeps the death position. Admission always assigns a corner.
   function beginLife(p,at) {
     p.hp=p.mhp;p.face=0;p.respawn=0;p.protect=at+2200;p.life=(p.life||0)+1;
     p.attack=0;p.lastMove=at;
-    p.effects={};p.fields={};p.regenAt=at;p.regen5At=at+5000;
+    p.effects={};p.fields={};p.stunnedUntil=0;p.regenAt=at;p.regen5At=at+5000;
     dirty=true;
   }
   function prepare({user,profile:rawProfile,build:loadout},reconnect) {
@@ -759,7 +759,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
       p.stats=stats;
       p.build=build;
     }
-    if(corner)assignSpawnPoint(p,corner,slot);
+    assignSpawnPoint(p,corner,slot);
     if(p.rollSeed===undefined){
       p.rollSeed=randomInt(0x100000000);
       p.picks=[];
@@ -774,12 +774,13 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     if(p.respawn && at>=p.respawn)beginLife(p,at);
     p.fields??={};p.food??={};p.extraGems??={};
     if(changed)p.fields={};
+    setBattleArtifact(p,undefined);
     prepareCombat(p,at,changed);
     players.set(p.id,p);revision++;
     dirty=true;
     // Chest eligibility depends on the original basic attack and skills.
     const rollKit=p.rollKit??[WAR_WEAPONS[build.gear.weapon].attack,...p.skills];
-    return {id:p.id,spawn:pose(p),profile:{name:p.name,look:p.look},rollSeed:p.rollSeed,rollKit,picks:[...p.picks],progress:combatProgress(p)};
+    return {id:p.id,spawn:pose(p,at),profile:{name:p.name,look:p.look},rollSeed:p.rollSeed,rollKit,picks:[...p.picks],progress:combatProgress(p)};
   }
   // The client sends pickup IDs, never an XP amount. A monster can contribute
   // to the whole battlefield once, and only its credited killer can collect it.
@@ -868,8 +869,8 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     }
     const old=seatsToJoin[0].old;
     if(reconnect&&(!old||old.waiting))return {error:"restarted"};
-    const resume=entries.length===1&&old&&!old.waiting&&(reconnect||old.respawn);
-    const corner=resume?null:drawCorner();
+    // Draw once per successful admission, including reconnects and returns after death.
+    const corner=drawCorner();
     // Persist new builds and roll sequences together before welcoming any member.
     const needsSave=seatsToJoin.some(seat=>seat.changed||seat.old?.rollSeed===undefined);
     const joined=seatsToJoin.map((seat,i)=>admit(seat,at,corner,i));
@@ -880,9 +881,14 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     const result=joinParty([{user,profile,build}],start,reconnect);
     return result.joined?.[0]??result;
   }
+  function setArtifact(id,item){
+    const p=players.get(id);
+    if(p&&setBattleArtifact(p,item)){revision++;dirty=true;}
+  }
   function leave(id){
     const p=players.get(id);
     if(!p)return;
+    setArtifact(id,undefined);
     p.offline=now()+5000;
   }
   // Only the socket service supplies user, from a freshly redeemed pass.
@@ -898,7 +904,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     boundary(at);
     if(round.idle||round.restartAt||failed)return "unavailable";
     const p=seats.get(user.seat);
-    if(!p?.ready||p.offline||players.get(p.id)!==p||p.guild!==user.guild)return "denied";
+    if(!p?.ready||p.offline||p.stunnedUntil>at||players.get(p.id)!==p||p.guild!==user.guild)return "denied";
     const skills=skillInfo(user);
     if(!Object.hasOwn(skills,skill))return "denied";
     if(!skills[skill])return "used";
@@ -972,7 +978,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     target.hp-=amount;
     if(target.hp===0){
       const kaizel=target.effects.kaizel?.until>at?target.effects.kaizel.revive:0;
-      target.effects={};target.fields={};
+      target.effects={};target.fields={};target.stunnedUntil=0;
       if(target.revive>0||kaizel){
         if(!kaizel){
           target.revive--;target.revivesUsed=(target.revivesUsed??0)+1;
@@ -1040,7 +1046,13 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
         if(round.guardian)revision++;
         creditCapture(round,row,at,rules);
         queueProgress(row);
-        for(const seat of seats.values())if(seat.respawn)beginLife(seat,at);
+        // A death during the five-second transition belongs to the new defense.
+        // Reset all accounts here, including players who left before the capture.
+        for(const seat of seats.values()){
+          if(seat.respawn)beginLife(seat,at);
+          seat.deaths=0;
+          seat.respawnMs=0;
+        }
         record("capture",{guild:row.name,by:p.name,captures:row.captures});
         persist();
         announce("capture",round,row);
@@ -1114,7 +1126,8 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     if(!living(p))return;
     combat.sustain(p,at);
     walkCredit(p,at,walkRate(walkPace(p),p.skills));
-    if(Number.isFinite(input.x)&&Number.isFinite(input.y)){
+    const stunned=p.stunnedUntil>at;
+    if(!stunned&&Number.isFinite(input.x)&&Number.isFinite(input.y)){
       const delta=Math.hypot(input.x-p.x,input.y-p.y);
       if(moved(p,input.x,input.y,p.moveCredit)){
         p.moveCredit-=delta;
@@ -1122,7 +1135,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
       }
     }
     if(Number.isInteger(input.face))p.face=input.face&7;
-    if(Array.isArray(input.actions)){
+    if(!stunned&&Array.isArray(input.actions)){
       for(const intent of input.actions.slice(0,8)){
         if(!intent||!living(p)||failed)continue;
         const {skill,target,life}=intent;
@@ -1149,8 +1162,7 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     if(!failed){
       for(const p of players.values()){
         if(p.offline&&p.offline<=at){players.delete(p.id);revision++;continue;}
-        // During the five-second disconnect grace period, leave the revival
-        // to admit() so a late exit cannot turn it into a fresh corner spawn.
+        // A disconnected seat starts its next life only when it is admitted.
         if(!p.offline&&p.respawn&&at>=p.respawn)beginLife(p,at);
         if(!p.offline&&living(p)&&p.ready){
           const hp=p.hp;
@@ -1172,13 +1184,13 @@ export function createGuildWar({now=Date.now,random=Math.random,file=null,owner=
     }
     const updates=events;events=[];
     return {start:round.start,at,end:round.end,maxMetal:metalMax(),holdPoints:rules.hold,idle:!!round.idle,host,epoch:round.sequence,restartAt:round.restartAt,metalProtectedUntil:round.metalProtectedUntil,hp:round.hp,holder:round.holder,revision,events:updates,
-      level:round.level,exp:round.exp,entities:entities().map(pose),paused:failed};
+      level:round.level,exp:round.exp,entities:entities().map(a=>pose(a,at)),paused:failed};
   }
   function roster(){
     return entities().map(p=>p.id>0?
-      {id:p.id,name:p.name,guild:p.guild,look:p.look,mhp:p.mhp}:{id:p.id,kind:p.kind,mhp:p.mhp,elite:p.elite,...(p.guardianGuild?{guardianGuild:p.guardianGuild}:{})});
+      {id:p.id,name:p.name,guild:p.guild,look:p.look,mhp:p.mhp,...battleArtifact(p)?{artifact:battleArtifact(p)}:{}}:{id:p.id,kind:p.kind,mhp:p.mhp,elite:p.elite,...(p.guardianGuild?{guardianGuild:p.guardianGuild}:{})});
   }
-  return {join,joinParty,castSkill,skillInfo,reinforce,refreshEmblem,manage,castleOwners,setEmblems,setEmblemRemovals,leave,control,collect,pickChest,progression,upgrade,status,tick,save,roster,rank,subscribe,history,flushProgress,
+  return {join,joinParty,setArtifact,castSkill,skillInfo,reinforce,refreshEmblem,manage,castleOwners,setEmblems,setEmblemRemovals,leave,control,collect,pickChest,progression,upgrade,status,tick,save,roster,rank,subscribe,history,flushProgress,
     updateCards(data){
       if(cards.update(data,seats.size>0))dirty=true;
     },

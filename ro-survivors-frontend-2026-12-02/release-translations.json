@@ -1,4 +1,194 @@
 {
+  "2.15.1": {
+    "en": [
+      "[Change] The cost of a Card Gacha draw has gone from 10 cards to 40 loose cards and 500,000 Kafra Points. Each draw gives you 1 random card.",
+      "[Improvement] Sort cards by quantity, GS for your current class or tier. Use “Fill” to add copies of the same card up to 40 in total. Tap a card image to preview its effects.",
+      "[Improvement] “Exclude MVPs” removes any MVP cards you’ve selected for the draw. You can still draw MVP cards at the same odds."
+    ],
+    "es": [
+      "[Cambio] El coste de cada tirada de la Máquina de cartas pasa de 10 cartas a 40 cartas sueltas y 500.000 puntos Kafra. Recibes 1 carta al azar.",
+      "[Mejora] Ordena las cartas por cantidad, GS de tu clase actual o nivel T. Pulsa «Llenar» para añadir copias de la misma carta hasta llegar a 40. Toca la imagen de una carta para ver sus efectos.",
+      "[Mejora] Al marcar «Excluir MVP», se quitan de la selección las cartas MVP que habías elegido. Puedes seguir obteniendo cartas MVP con la misma probabilidad."
+    ],
+    "pt-BR": [
+      "[Ajuste] O custo de cada sorteio na Máquina de cartas passou de 10 cartas para 40 cartas não equipadas e 500.000 pontos Kafra. Você recebe 1 carta aleatória.",
+      "[Melhoria] Ordene as cartas por quantidade, GS da sua classe atual ou nível T. Toque em “Encher” para adicionar cópias da mesma carta até completar 40. Toque na imagem de uma carta para ver seus efeitos.",
+      "[Melhoria] A opção “Excluir MVP” retira da seleção as cartas MVP que você já escolheu. A chance de ganhar cartas MVP continua a mesma."
+    ],
+    "ja": [
+      "[調整] カードガチャの費用がカード10枚から、装備に挿していないカード40枚と50万カプラポイントに変わりました。ランダムで1枚獲得できます。",
+      "[改善] 所持枚数、現在の職業でのGS、ティアのいずれかでカードを並べ替えられます。「補充」で合計40枚まで同じカードを追加できます。カードの画像をタップすると効果を確認できます。",
+      "[改善] 「MVPを除外」にチェックを入れると、選択済みのMVPカードが投入リストから外れます。MVPカードは引き続き同じ確率で出現します。"
+    ]
+  },
+  "2.15.0": {
+    "en": [
+      "[New] Nameless Island Abbey (Lv 95–99) is a large expedition for 1–5 players with no entry requirements. Explore 3 floors, face the MVP Beelzebub and collect 8 new cards.",
+      "[New] At the Card Gacha in Fountain Plaza or the South Gate, trade 10 cards for 1 random card. Every card has the same odds, including MVP cards. There’s no pity system.",
+      "[New] At Base Lv 99, a blue and white aura appears at your feet in the South Gate and Fountain Plaza. Turn off effects to hide it.",
+      "[Change] When a basic attack triggers Divest Weapon through Reflex Divest, the target takes an extra 60% of that attack’s damage.",
+      "[Improvement] The combat panel, party skill list and results now show separate DPS for the original skill and the Stalker’s Preserve copy. The copy still hits at 65% power.",
+      "[Improvement] In Guild War, Emergency Call now revives fallen guild members faster, right where they fell.",
+      "[Fix] Each hit of Heaven’s Drive, Thunderstorm, Arrow Rain, Flaming Petals and Ore Discovery now reaches every enemy in the area at that moment. Damage per hit is unchanged.",
+      "[Fix] With the right talents, Back Stab, New Moon Kick and the Knight’s and Crusader’s charge skills now reset their cooldowns even when they kill on cast.",
+      "[Fix] With New Moon, each of Full Moon Kick’s 2 hits now deals 30% extra damage. Area bonuses on affected skills work even without splash damage.",
+      "[Fix] Poison bonuses no longer affect burn damage. Chain Hunt keeps the remaining time when it transfers a mark. With Hunting Order, killing a marked target resets the falcon’s targeting cooldown."
+    ],
+    "es": [
+      "[Nuevo] La Abadía de la Isla sin Nombre (Nv. 95–99) es una gran expedición para 1–5 jugadores sin requisitos de entrada. Recorre 3 plantas, enfréntate al MVP Belcebú y reúne 8 cartas nuevas.",
+      "[Nuevo] En la Máquina de cartas de la Plaza de la Fuente o la Puerta Sur, cambia 10 cartas por 1 al azar. Todas tienen la misma probabilidad, incluidas las MVP. No hay premio garantizado.",
+      "[Nuevo] Al alcanzar el nivel base 99, aparece un aura azul y blanca a tus pies en la Puerta Sur y la Plaza de la Fuente. Desactiva los efectos para ocultarla.",
+      "[Cambio] Cuando Despojo reflejo activa Despojar arma, el objetivo original recibe un daño adicional del 60% del daño de ese ataque básico.",
+      "[Mejora] El panel de combate, la lista de habilidades del grupo y los resultados separan el DPS de la habilidad original y el de la copia de Preservar. La copia mantiene el 65% de la potencia.",
+      "[Mejora] En la guerra de gremios, Llamada de emergencia ahora revive más rápido a los miembros del gremio en el lugar donde cayeron.",
+      "[Arreglo] Cada golpe de Impulso celestial, Tormenta eléctrica, Aguacero de flechas, Pétalos llameantes y Hallar mineral alcanza a todos los enemigos que estén en el área en ese momento. El daño por golpe no cambia.",
+      "[Arreglo] Con los talentos correspondientes, Puñalada trasera, Patada de luna nueva y las cargas de caballeros y cruzados reinician su tiempo de reutilización incluso si matan al activarse.",
+      "[Arreglo] Con Luna nueva, los 2 golpes de Patada de luna llena reciben el 30% de daño adicional. Las bonificaciones de alcance de las habilidades afectadas ya funcionan sin daño por salpicadura.",
+      "[Arreglo] Las bonificaciones de veneno ya no aumentan el daño por quemadura. Cacería en cadena conserva el tiempo restante al transferir la marca. Con Orden de caza, matar al objetivo marcado reinicia la espera del halcón para buscar otro."
+    ],
+    "pt-BR": [
+      "[Novo] A Abadia sem Nome (Nv. 95–99) é uma grande expedição para 1–5 jogadores, sem requisitos de entrada. Explore 3 andares, enfrente o MVP Belzebu e colete 8 novas cartas.",
+      "[Novo] Na Máquina de cartas da Praça da Fonte ou do Portão Sul, troque 10 cartas por 1 aleatória. Todas têm a mesma chance, inclusive as MVP. Não há prêmio garantido.",
+      "[Novo] Ao atingir o nível de base 99, uma aura azul e branca aparece aos seus pés no Portão Sul e na Praça da Fonte. Desative os efeitos para ocultá-la.",
+      "[Ajuste] Quando Remoção Reflexa ativa Remover Arma, o alvo original sofre dano adicional equivalente a 60% do dano daquele ataque básico.",
+      "[Melhoria] O painel de combate, a lista de habilidades do grupo e os resultados mostram separadamente o DPS da habilidade original e o da cópia de Preservar. A cópia mantém 65% da potência.",
+      "[Melhoria] Na guerra de guildas, Chamado de Emergência agora revive os membros da guilda mais rápido no local onde caíram.",
+      "[Correção] Cada golpe de Fúria da Terra, Tempestade de Raios, Chuva de Setas, Pétalas Flamejantes e Encontrar Minério agora acerta todos os inimigos que estiverem na área naquele momento. O dano por golpe não mudou.",
+      "[Correção] Com os talentos correspondentes, Apunhalar, Eclipse Lunar e as investidas de Cavaleiros e Templários reiniciam a recarga mesmo ao eliminar um inimigo no instante da ativação.",
+      "[Correção] Com Lua Nova, os 2 golpes de Chute Lunar recebem o bônus de 30% de dano. Os bônus de alcance das habilidades afetadas já funcionam mesmo sem o efeito de dano em área.",
+      "[Correção] Bônus de veneno não aumentam mais o dano de queimadura. Caçada em Cadeia preserva o tempo restante ao transferir a marca. Com Ordem de Caça, eliminar o alvo marcado zera a recarga da busca do falcão por outro alvo."
+    ],
+    "ja": [
+      "[新規] 大型遠征「名もなき島の修道院」（Lv 95～99）が登場。1～5人で挑戦でき、入場条件はありません。全3フロアを進み、MVPのベルゼブブに挑んで、新カード8種を集めましょう。",
+      "[新規] 噴水広場と南門のカードガチャでは、カード10枚でランダムに1枚引けます。MVPカードを含めて各カードの排出率は同じで、天井はありません。",
+      "[新規] Base Lv 99になると、南門と噴水広場で足元に青白いオーラが現れます。エフェクトをオフにすると非表示になります。",
+      "[調整] 「反射のストリップ」で「ストリップウェポン」が発動すると、通常攻撃の対象にその攻撃のダメージの60%を追加で与えます。",
+      "[改善] 戦闘パネル、パーティーのスキル一覧、リザルトで、元のスキルとチェイサーの「プリザーブ」で複製したスキルのDPSを個別に表示します。複製時の威力は65%のままです。",
+      "[改善] ギルド戦の「緊急招集」で、倒れたメンバーがその場で復活するまでの時間を短縮しました。",
+      "[修正] ヘヴンズドライブ、サンダーストーム、アローレイン、紅炎華、鉱石発見が、攻撃のたびにその時点で範囲内にいる敵全員に当たるようになりました。各ヒットのダメージは変わりません。",
+      "[修正] 対応するタレントを取得すると、バックスタブ、朔月脚、ナイトとクルセイダーの突進スキルで発動直後に敵を倒した場合も、クールタイムがリセットされます。",
+      "[修正] 「新月」取得時、満月脚の2回の攻撃にそれぞれ30%のダメージボーナスが適用されます。一部スキルの範囲拡大も、飛散効果なしで反映されます。",
+      "[修正] 毒のボーナスが燃焼ダメージに適用される問題を修正しました。「連鎖する狩り」はマークを移す際に残り時間を引き継ぎ、「狩りの号令」はマークした敵を倒すと鷹の索敵クールタイムをリセットします。"
+    ]
+  },
+  "2.14.1": {
+    "en": [
+      "[Change] Phreeoni is now the World Boss. Scores, rankings and prizes stay separate for each hunt. Get out of the red zone before his bite hits everyone inside.",
+      "[Fix] Safety Wall in Guild War and PK Arena lasts until it blocks 3 hits, or 5 with Eternal Wall.",
+      "[Change] Guild War entries and reconnects start in a corner. Stay on the field to revive in place. Leaving keeps the countdown and does not restore spent revives.",
+      "[Change] World Boss, Dungeon Boss, PK Arena and Guild War share one entry limit. Only one character per account or browser can fight at a time. Your spot is held for 60 seconds after a disconnect. Players sharing a network may need to complete a human verification check.",
+      "[Improvement] Update the game before entering. Guests can still join World Boss, Dungeon Boss and PK Arena. Guild War requires guild membership."
+    ],
+    "es": [
+      "[Cambio] Phreeoni es el nuevo jefe mundial. Cada cacería tiene sus propios puntos, clasificación y premios. Su mordisco alcanza a todos en la zona roja.",
+      "[Arreglo] En guerra de gremios y Arena PK, Safety Wall dura hasta bloquear 3 golpes, o 5 con Muro eterno.",
+      "[Cambio] Al entrar o reconectarte en la guerra de gremios apareces en una esquina. Si te quedas, revives donde caíste. Salir no reinicia la cuenta ni recupera resurrecciones.",
+      "[Cambio] Jefe mundial, jefe de mazmorra, Arena PK y guerra de gremios comparten un límite de un personaje por cuenta o navegador a la vez. Si te desconectas, se reserva tu plaza durante 60 segundos. Si compartes red, quizá debas completar una verificación.",
+      "[Mejora] Actualiza el juego antes de entrar. Los invitados pueden seguir luchando contra ambos jefes y en la Arena PK. Para la guerra de gremios debes pertenecer a un gremio."
+    ],
+    "pt-BR": [
+      "[Ajuste] Phreeoni é o novo chefe mundial. Cada caçada tem pontuação, classificação e prêmios separados. A mordida atinge todos na área vermelha.",
+      "[Correção] Na guerra de guildas e na Arena PK, Safety Wall dura até bloquear 3 golpes, ou 5 com a melhoria final.",
+      "[Ajuste] Ao entrar ou se reconectar na guerra de guildas, você aparece em um canto. Se ficar, revive onde caiu. Sair mantém a contagem e não repõe ressurreições usadas.",
+      "[Ajuste] Chefe mundial, chefe de masmorra, Arena PK e guerra de guildas compartilham o limite de um personagem por conta ou navegador de cada vez. Se você se desconectar, sua vaga fica reservada por 60 segundos. Quem compartilha a rede pode precisar passar por uma verificação.",
+      "[Melhoria] Atualize o jogo antes de entrar. Visitantes ainda podem enfrentar os dois chefes e participar da Arena PK. A guerra de guildas exige participação em uma guilda."
+    ],
+    "ja": [
+      "[調整] ワールドボスにフリオニが登場！討伐点、順位、報酬はダンジョンボスと別です。赤い範囲内の全員が噛みつきの対象になります。",
+      "[修正] ギルド戦と PK 場のセイフティウォールは3回防ぐまで持続し、最終才能で5回になります。",
+      "[調整] ギルド戦の入場・再接続時は四隅のいずれかから開始します。場内に残るとその場で復活します。退出しても待ち時間と復活回数はリセットされません。",
+      "[調整] ワールドボス、ダンジョンボス、PK 場、ギルド戦を通じて、同じアカウントまたはブラウザーから同時に参戦できるのは1キャラクターまでです。切断後は60秒間、参加枠を確保します。同じ回線を使っている場合は認証を求められることがあります。",
+      "[改善] 入場前にゲームを更新してください。ゲストも引き続き両ボスと PK 場に参加できます。ギルド戦にはギルドへの所属が必要です。"
+    ]
+  },
+  "2.14.0": {
+    "en": [
+      "[New] Visit the Chronicler of Deeds in the Fountain Plaza or at the South Gate and choose “Skill seals”. Slots cost 10, 20 and 30 deed points in that order. You can also seal starting skills granted by talents.",
+      "[New] Before a large expedition, choose “Right away” or “Save up”. The party leader chooses for the group. With “Save up”, press “Upgrade” or B to open chests first, then pick upgrade cards.",
+      "[Improvement] Loading a Kafra preset now switches specializations and restores talents and skill seals for free. Older presets keep your current seals until you save them again.",
+      "[Change] We increased the damage of 37 second-job skills and 29 advanced skills. The increases also apply in guild wars and the PK Arena. See Wiki → Balance changes for each multiplier. First-job skills and healing are unchanged.",
+      "[Change] Equipping a katar doubles total critical chance for Assassins and Assassin Crosses, up to 100%. Critical damage is unchanged.",
+      "[Change] In guild wars and the PK Arena, each point of VIT reduces stun duration by 1%. At 100 VIT you’re immune. While stunned, stars appear over your head and you can’t move, attack or use skills.",
+      "[Fix] Deity splash damage now hits enemies around the main target for 10 single-target skills, including New Moon Kick and Back Stab.",
+      "[Fix] The PK Arena now counts the second gem in T3 and T4 Relic gear and correctly applies bonuses from affected equipment, cards and pets.",
+      "[Fix] “Damage taken” in Run stats now includes the reductions from Assumptio and Hermode’s Rod. Actual damage reduction is unchanged.",
+      "[Fix] The Stylist now shows the correct dye swatches after advancing. Dyes are available for male, female and mounted appearances across all 13 advanced jobs."
+    ],
+    "es": [
+      "[Nuevo] Habla con el Cronista de hazañas en la Plaza de la Fuente o la Puerta Sur y elige «Sellos». Las casillas cuestan 10, 20 y 30 puntos de hazaña, en ese orden. También puedes sellar las habilidades iniciales que otorgan los talentos.",
+      "[Nuevo] Antes de partir en una gran expedición, elige «Al momento» o «Acumular». En grupo decide el líder. Con «Acumular», pulsa «Mejorar» o B para abrir primero los cofres y después elegir las cartas de mejora.",
+      "[Mejora] Al cargar un preset de Kafra puedes cambiar de especialización y recuperar tus talentos y sellos gratis. Los presets antiguos conservan tus sellos actuales hasta que vuelvas a guardarlos.",
+      "[Cambio] Aumentó el daño de 37 habilidades de segunda clase y 29 avanzadas. El aumento también se aplica en la guerra de gremios y la Arena PK. Consulta los multiplicadores en Wiki → Cambios de equilibrio. Las habilidades de primera clase y la curación no cambian.",
+      "[Cambio] Los Asesinos y Assassin Cross que equipan un katar duplican su probabilidad total de crítico hasta un máximo del 100%. El daño crítico no cambia.",
+      "[Cambio] En la guerra de gremios y la Arena PK, cada punto de VIT reduce la duración del aturdimiento un 1%. Con 100 de VIT eres inmune. Mientras estás aturdido, ves estrellas sobre tu cabeza y no puedes moverte, atacar ni usar habilidades.",
+      "[Arreglo] El daño de área de la deidad ya alcanza a los enemigos cercanos al objetivo principal en 10 habilidades de objetivo único, entre ellas Patada de luna nueva y Puñalada trasera.",
+      "[Arreglo] La Arena PK ya toma en cuenta la segunda gema de las Reliquias T3 y T4 y calcula correctamente las bonificaciones de los equipos, cartas y mascotas afectados.",
+      "[Arreglo] El daño recibido en las estadísticas de la partida ya refleja las reducciones de Assumptio y Hermode’s Rod. La reducción real no cambia.",
+      "[Arreglo] El estilista ya muestra la paleta de la clase avanzada correcta. Se completaron los tintes de las apariencias masculinas, femeninas y con montura de las 13 clases avanzadas."
+    ],
+    "pt-BR": [
+      "[Novo] Fale com o Cronista de Feitos na Praça da Fonte ou no Portão Sul e escolha “Selos”. Os espaços custam 10, 20 e 30 pontos de feitos, nessa ordem. Você também pode selar as habilidades iniciais concedidas por talentos.",
+      "[Novo] Antes de partir para uma grande expedição, escolha “Na hora” ou “Acumular”. Em grupo, o líder decide. Com “Acumular”, pressione “Melhorar” ou B para abrir os baús antes de escolher as cartas de melhoria.",
+      "[Melhoria] Carregar um preset da Kafra agora permite trocar de especialização e restaurar talentos e selos de habilidades de graça. Presets antigos mantêm seus selos atuais até você salvá-los de novo.",
+      "[Ajuste] Aumentamos o dano de 37 habilidades de segunda classe e 29 avançadas. O aumento também vale no Cerco e na Arena PK. Confira os multiplicadores na Wiki → Ajustes de equilíbrio. As habilidades de primeira classe e a cura continuam iguais.",
+      "[Ajuste] Mercenários e Algozes com katar têm o dobro da chance total de crítico, até o limite de 100%. O dano crítico continua igual.",
+      "[Ajuste] No Cerco e na Arena PK, cada ponto de VIT reduz o tempo de atordoamento em 1%. Com 100 de VIT, você fica imune. Durante o atordoamento, estrelas aparecem sobre a cabeça e você não pode se mover, atacar nem usar habilidades.",
+      "[Correção] O dano em área da Divindade agora atinge os inimigos ao redor do alvo principal em 10 habilidades de alvo único, incluindo Eclipse Lunar e Apunhalar.",
+      "[Correção] A Arena PK agora conta a segunda gema das Relíquias T3 e T4 e calcula corretamente os bônus dos equipamentos, cartas e mascotes afetados.",
+      "[Correção] O dano recebido em Atributos da partida agora inclui a redução de Assumptio e Bastão de Hermod. A redução real continua igual.",
+      "[Correção] O estilista agora exibe as cores da classe avançada correta. Completamos as opções de tingimento dos visuais masculinos, femininos e de montaria das 13 classes avançadas."
+    ],
+    "ja": [
+      "[新規] 噴水広場か南門の「偉業の記録者」で「スキル封印」を選べます。封印枠の解放に必要な実績ポイントは順に10、20、30です。タレントで習得する初期スキルも封印できます。",
+      "[新規] 大型遠征では出発前に「すぐに」か「ためる」を選べます。パーティーではリーダーが設定します。「ためる」なら「強化」ボタンかBキーで宝箱を先に開け、その後で強化カードを選べます。",
+      "[改善] カプラのプリセットを読み込むと、無料で専門を切り替え、タレントとスキル封印を復元できます。古いプリセットでは現在の封印が維持され、保存し直すと封印も記録されます。",
+      "[調整] 二次職のスキル37種と上位二次職のスキル29種のダメージを引き上げました。ギルド戦とPKアリーナにも同じ調整を適用しました。各倍率は「Wiki → バランス調整」で確認できます。一次職スキルと回復量は変わりません。",
+      "[調整] アサシンとアサシンクロスはカタール装備時に合計クリティカル率が倍になり、上限は100%です。クリティカルダメージは変わりません。",
+      "[調整] ギルド戦とPKアリーナではVIT一点につきスタン時間が1%短縮され、VITが100に達するとスタンを無効化できます。スタン中は頭上に星が出て、移動、通常攻撃、スキルの使用ができません。",
+      "[修正] 朔月脚やバックスタブなど単体攻撃スキル10種で、神格の範囲ダメージが主対象の周囲の敵にも正しく入るようになりました。",
+      "[修正] PKアリーナでT3・T4のレリック装備の二つ目の宝石が反映されない問題と、一部の装備、カード、ペットのボーナス計算を修正しました。",
+      "[修正] ランのステータスの被ダメージに、アスムプティオとヘルモードの杖の軽減効果が反映されます。実際の軽減量は変わりません。",
+      "[修正] 転職後もスタイリストに転職前の服の色見本が表示される問題を修正し、上位二次職13職の男女と騎乗時の染色をそろえました。"
+    ]
+  },
+  "2.13.0": {
+    "en": [
+      "[New] Ice Dungeon (T4, Lv. 90–95): defeat the Turtle General on Turtle Island with your chosen character and reach GS 730 to face Ktullanux solo or in a party.",
+      "[New] In the guild menu’s chest tab, the guild leader can spend 25 guild merit points to open 1 Artifact Material Chest.",
+      "[New] Guild leaders can use materials to forge 5 types of artifacts. Each member can borrow 1 at a time for 2 hours at no cost. Artifact bonuses apply in expeditions, guild wars and the PK Arena.",
+      "[Change] Regular expeditions: you can now set “Number of enemies” up to 500% solo or 350% in a party.",
+      "[Change] The bonuses for second-job and advanced second-job skills in regular expeditions now also apply in guild wars. When the castle changes hands, everyone’s accumulated respawn delay resets.",
+      "[Change] Zealotus, Aliza and Alice are now closer in height when they follow you as pets.",
+      "[Improvement] At the South Gate, click the gear or press Esc to open settings. Set “Effect quality” to “Off” to hide skill and hit effects and damage numbers. Ground warnings, enemy arrows and loot stay visible."
+    ],
+    "es": [
+      "[Nuevo] Cueva de Hielo (T4, nv. 90–95): derrota al General Tortuga en Isla Tortuga con el personaje que vayas a usar y alcanza 730 GS para enfrentarte a Ktullanux a solas o en grupo.",
+      "[Nuevo] En la pestaña de cofres del gremio, el líder puede gastar 25 puntos de mérito para abrir 1 cofre de materiales de artefactos.",
+      "[Nuevo] El líder del gremio puede usar materiales para forjar 5 tipos de artefactos. Cada miembro puede pedir prestado 1 a la vez, gratis, durante 2 horas. Las bonificaciones se aplican en las expediciones, la guerra de gremios y la Arena PK.",
+      "[Cambio] Expediciones normales: el límite de «Número de enemigos» sube al 500% en solitario y al 350% en grupo.",
+      "[Cambio] Las habilidades de segunda clase y de segunda clase avanzada reciben ahora en la guerra de gremios las mismas bonificaciones que ya tenían en las expediciones normales. Cuando el castillo cambia de manos, se reinicia para todos el tiempo de espera acumulado para reaparecer.",
+      "[Cambio] Las mascotas Zealotus, Aliza y Alice ahora tienen una altura más parecida cuando te siguen.",
+      "[Mejora] En la Puerta Sur, pulsa el engranaje o la tecla Esc para abrir los ajustes. Elige «No» en «Calidad de los efectos» para ocultar los efectos de habilidades e impactos y las cifras de daño. Seguirás viendo los avisos del suelo, las flechas enemigas y el botín."
+    ],
+    "pt-BR": [
+      "[Novo] Caverna de Gelo (T4, Nv. 90–95): derrote o General Tartaruga na Ilha das Tartarugas com o personagem que vai usar e alcance 730 de GS para enfrentar Ktullanux a sós ou em grupo.",
+      "[Novo] Na aba de baús do clã, o líder pode gastar 25 pontos de mérito para abrir 1 baú de materiais de artefatos.",
+      "[Novo] O líder do clã pode usar materiais para forjar 5 tipos de artefatos. Cada membro pode pegar emprestado 1 artefato por vez, de graça, por 2 horas. Os bônus valem nas expedições, no Cerco e na Arena PK.",
+      "[Ajuste] Expedições normais: o limite de “Número de inimigos” subiu para 500% no modo solo e 350% em grupo.",
+      "[Ajuste] As habilidades de segunda classe e de segunda classe avançada agora recebem no Cerco os mesmos bônus que já tinham nas expedições normais. Quando o castelo muda de mãos, o tempo de espera acumulado para renascer volta a zero para todos.",
+      "[Ajuste] Os mascotes Zealotus, Aliza e Alice agora têm alturas mais parecidas ao seguir você.",
+      "[Melhoria] No Portão Sul, toque na engrenagem ou pressione Esc para abrir as configurações. Selecione “Desl.” em “Qualidade dos efeitos” para ocultar efeitos de habilidades e impactos e os números de dano. Os avisos no chão, as flechas inimigas e o saque continuam visíveis."
+    ],
+    "ja": [
+      "[新規] 氷の洞窟（T4、Lv 90–95）：出撃するキャラクターでタートルアイランドのタートルジェネラルを倒し、GS 730 に達すると、ソロでもパーティーでもクトルラナックスに挑めます。",
+      "[新規] ギルドマスターは「ギルド → 宝箱」で戦功25ポイントを使って神器素材の宝箱を1箱開けられます。",
+      "[新規] ギルドマスターは素材を使って5種類の神器を鍛造できます。メンバーは同時に1個まで、2時間無料で借りられます。神器のボーナスは遠征、ギルド戦、PKアリーナで有効です。",
+      "[調整] 通常遠征：「敵の数」の上限がソロで500%、パーティーで350%になりました。",
+      "[調整] 通常遠征で適用されていた二次職・上位二次職スキルのボーナスが、ギルド戦でも有効になりました。城の占領ギルドが変わると、全員の復活待ち時間の累積がリセットされます。",
+      "[調整] ペットのジェルツシュ、エリザ、アリスがついてくるときの身長をほぼ同じにそろえました。",
+      "[改善] 南門の設定：歯車をタップするかEscキーを押すと設定が開きます。「エフェクトの品質」を「オフ」にすると、スキルとヒットの演出、ダメージ数値を非表示にできます。地面の警告、敵の矢、ドロップは引き続き表示されます。"
+    ]
+  },
   "2.12.0": {
     "en": [
       "[New] In South Gate chat on mobile, tap the blue paper plane to the right of the emoji button to send a message. You can still send it from the keyboard.",

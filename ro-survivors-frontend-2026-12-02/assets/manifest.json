@@ -367,7 +367,19 @@
     "scorpion": "sprites/sograt_desert/scorpion.json",
     "frilldora": "sprites/sograt_desert/frilldora.json",
     "magnolia": "sprites/sograt_desert/magnolia.json",
-    "phreeoni_pet": "sprites/phreeoni_pet.json"
+    "phreeoni_pet": "sprites/phreeoni_pet.json",
+    "siroma": "sprites/ice_dun03/siroma.json",
+    "gazeti": "sprites/ice_dun03/gazeti.json",
+    "sasquatch": "sprites/ice_dun03/sasquatch.json",
+    "ktullanux": "sprites/ice_dun03/ktullanux.json",
+    "zombie_slaughter": "sprites/abbey_03/zombie_slaughter.json",
+    "ragged_zombie": "sprites/abbey_03/ragged_zombie.json",
+    "hell_poodle": "sprites/abbey_03/hell_poodle.json",
+    "banshee": "sprites/abbey_03/banshee.json",
+    "flame_skull": "sprites/abbey_03/flame_skull.json",
+    "necromancer": "sprites/abbey_03/necromancer.json",
+    "fallen_bishop": "sprites/abbey_03/fallen_bishop.json",
+    "beelzebub": "sprites/abbey_03/beelzebub.json"
   },
   "icons": {
     "job_knight": "icons/job_knight.png",
@@ -2580,7 +2592,55 @@
     "sograt_desert_frilldora_die": "sounds/sograt_desert/sograt_desert_frilldora_die.wav",
     "sograt_desert_magnolia_attack": "sounds/sograt_desert/sograt_desert_magnolia_attack.wav",
     "sograt_desert_monster_poring": "sounds/monster_poring.wav",
-    "sograt_desert_magnolia_die": "sounds/sograt_desert/sograt_desert_magnolia_die.wav"
+    "sograt_desert_magnolia_die": "sounds/sograt_desert/sograt_desert_magnolia_die.wav",
+    "ice_dun03_siroma_move": "sounds/ice_dun03/ice_dun03_siroma_move.wav",
+    "ice_dun03_siroma_attack": "sounds/ice_dun03/ice_dun03_siroma_attack.wav",
+    "ice_dun03_siroma_damage": "sounds/ice_dun03/ice_dun03_siroma_damage.wav",
+    "ice_dun03_siroma_die": "sounds/ice_dun03/ice_dun03_siroma_die.wav",
+    "ice_dun03_gazeti_attack": "sounds/ice_dun03/ice_dun03_gazeti_attack.wav",
+    "ice_dun03_gazeti_damage": "sounds/ice_dun03/ice_dun03_gazeti_damage.wav",
+    "ice_dun03_gazeti_die": "sounds/ice_dun03/ice_dun03_gazeti_die.wav",
+    "ice_dun03_bigfoot_stand1": "sounds/ice_dun03/ice_dun03_bigfoot_stand1.wav",
+    "ice_dun03_bigfoot_step1": "sounds/bigfoot_step1.wav",
+    "ice_dun03_bigfoot_step2": "sounds/bigfoot_step2.wav",
+    "ice_dun03_bigfoot_attack": "sounds/bigfoot_attack.wav",
+    "ice_dun03_monster_feather": "sounds/monster_feather.wav",
+    "ice_dun03_bigfoot_damage": "sounds/bigfoot_damage.wav",
+    "ice_dun03_bigfoot_die": "sounds/bigfoot_die.wav",
+    "ice_dun03_bigfoot_die2": "sounds/bigfoot_die2.wav",
+    "ice_dun03_ktullanux_stand": "sounds/ice_dun03/ice_dun03_ktullanux_stand.wav",
+    "ice_dun03_ktullanux_attack": "sounds/ice_dun03/ice_dun03_ktullanux_attack.wav",
+    "ice_dun03_ktullanux_damage": "sounds/ice_dun03/ice_dun03_ktullanux_damage.wav",
+    "ice_dun03_ktullanux_die": "sounds/ice_dun03/ice_dun03_ktullanux_die.wav",
+    "abbey_03_zombie_slaughter_stand": "sounds/abbey_03/abbey_03_zombie_slaughter_stand.wav",
+    "abbey_03_zombie_slaughter_attack": "sounds/abbey_03/abbey_03_zombie_slaughter_attack.wav",
+    "abbey_03_zombie_slaughter_hit": "sounds/abbey_03/abbey_03_zombie_slaughter_hit.wav",
+    "abbey_03_ragged_zombie_stand": "sounds/abbey_03/abbey_03_ragged_zombie_stand.wav",
+    "abbey_03_ragged_zombie_attack": "sounds/abbey_03/abbey_03_ragged_zombie_attack.wav",
+    "abbey_03_ragged_zombie_hit": "sounds/abbey_03/abbey_03_ragged_zombie_hit.wav",
+    "abbey_03_ragged_zombie_die": "sounds/abbey_03/abbey_03_ragged_zombie_die.wav",
+    "abbey_03_hell_poodle_stand": "sounds/abbey_03/abbey_03_hell_poodle_stand.wav",
+    "abbey_03_hell_poodle_attack": "sounds/abbey_03/abbey_03_hell_poodle_attack.wav",
+    "abbey_03_hell_poodle_damage": "sounds/abbey_03/abbey_03_hell_poodle_damage.wav",
+    "abbey_03_hell_poodle_die": "sounds/abbey_03/abbey_03_hell_poodle_die.wav",
+    "abbey_03_whisper_move": "sounds/whisper_move.wav",
+    "abbey_03_banshee_attack": "sounds/abbey_03/abbey_03_banshee_attack.wav",
+    "abbey_03_banshee_damage": "sounds/abbey_03/abbey_03_banshee_damage.wav",
+    "abbey_03_banshee_die": "sounds/abbey_03/abbey_03_banshee_die.wav",
+    "abbey_03_flame_skull_move": "sounds/abbey_03/abbey_03_flame_skull_move.wav",
+    "abbey_03_bigfoot_attack": "sounds/bigfoot_attack.wav",
+    "abbey_03_skel_damage": "sounds/skel_damage.wav",
+    "abbey_03_flame_skull_die": "sounds/abbey_03/abbey_03_flame_skull_die.wav",
+    "abbey_03_necromancer_attack": "sounds/necromancer_attack.wav",
+    "abbey_03_necromancer_die": "sounds/necromancer_die.wav",
+    "abbey_03_fallingbishop_stand": "sounds/abbey_03/abbey_03_fallingbishop_stand.wav",
+    "abbey_03_fallingbishop_attack": "sounds/abbey_03/abbey_03_fallingbishop_attack.wav",
+    "abbey_03_fallingbishop_damage": "sounds/abbey_03/abbey_03_fallingbishop_damage.wav",
+    "abbey_03_fallingbishop_die": "sounds/abbey_03/abbey_03_fallingbishop_die.wav",
+    "abbey_03_chocho_stand1": "sounds/abbey_03/abbey_03_chocho_stand1.wav",
+    "abbey_03_beelzebub__attack": "sounds/abbey_03/abbey_03_beelzebub__attack.wav",
+    "abbey_03_chocho_attack": "sounds/chocho_attack.wav",
+    "abbey_03_chocho_die": "sounds/chocho_die.wav"
   },
   "bgm": {
     "field": "bgm/field.mp3",
@@ -2605,7 +2665,8 @@
     "biolab_b1": "bgm/biolab_b1.mp3",
     "xmas": "bgm/xmas.mp3",
     "tur_dun01": "bgm/tur_dun01.mp3",
-    "sograt_desert": "bgm/sograt_desert.mp3"
+    "sograt_desert": "bgm/sograt_desert.mp3",
+    "ice_dun03": "bgm/ice_dun03.mp3"
   },
   "maps": {
     "prt_fild08": "maps/prt_fild08/map.json",
@@ -2642,7 +2703,9 @@
     "abyss_lake": "maps/abyss_lake/map.json",
     "in_sphinx5": "maps/in_sphinx5/map.json",
     "tur_dun01": "maps/tur_dun01/map.json",
-    "moc_fild17": "maps/moc_fild17/map.json"
+    "moc_fild17": "maps/moc_fild17/map.json",
+    "ice_dun03": "maps/ice_dun03/map.json",
+    "nameless_abbey": "maps/nameless_abbey/map.json"
   },
   "characters": {
     "bodies": {
@@ -2919,11 +2982,11 @@
       "high_priest": {
         "m": {
           "json": "parts/body_high_priest_m.json",
-          "palettes": 1
+          "palettes": 4
         },
         "f": {
           "json": "parts/body_high_priest_f.json",
-          "palettes": 1
+          "palettes": 4
         }
       },
       "sniper": {
@@ -15845,6 +15908,147 @@
         "Compound on: Weapon",
         "Weight: 1"
       ]
+    },
+    "4216": {
+      "name": "Sasquatch Card",
+      "image": "cards/4216.png",
+      "description": [
+        "VIT +2.",
+        "Max HP +60.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "4416": {
+      "name": "Siroma Card",
+      "image": "cards/4416.png",
+      "description": [
+        "INT +3.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "4418": {
+      "name": "Gazeti Card",
+      "image": "cards/4418.png",
+      "description": [
+        "DEX +2.",
+        "Cooldowns -3%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "4419": {
+      "name": "Ktullanux Card",
+      "image": "cards/4419.png",
+      "description": [
+        "INT +4.",
+        "Cooldowns -6%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Armor",
+        "Weight: 1"
+      ]
+    },
+    "4145": {
+      "name": "Beelzebub Card",
+      "image": "cards/4145.png",
+      "description": [
+        "Cast speed +15%.",
+        "Magic damage +5%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "4435": {
+      "name": "Zombie Slaughter Card",
+      "image": "cards/4435.png",
+      "description": [
+        "Damage to Demi-Human monsters and players +3%.",
+        "Recover 3 HP on killing a monster.",
+        "Max HP +3%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
+    },
+    "4436": {
+      "name": "Ragged Zombie Card",
+      "image": "cards/4436.png",
+      "description": [
+        "Damage to Demi-Human monsters and players +5%.",
+        "Critical chance +3%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "4437": {
+      "name": "Hell Poodle Card",
+      "image": "cards/4437.png",
+      "description": [
+        "Critical chance +2%.",
+        "Healing from meat +20%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Accessory",
+        "Weight: 1"
+      ]
+    },
+    "4438": {
+      "name": "Banshee Card",
+      "image": "cards/4438.png",
+      "description": [
+        "Soul Strike, Napalm Beat and Napalm Vulcan damage +15%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Headgear",
+        "Weight: 1"
+      ]
+    },
+    "4439": {
+      "name": "Flame Skull Card",
+      "image": "cards/4439.png",
+      "description": [
+        "-30% duration of enemy stuns, silence, slows and petrification.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shield",
+        "Weight: 1"
+      ]
+    },
+    "4440": {
+      "name": "Necromancer Card",
+      "image": "cards/4440.png",
+      "description": [
+        "INT +1.",
+        "Magic damage +5%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Weapon",
+        "Weight: 1"
+      ]
+    },
+    "4441": {
+      "name": "Fallen Bishop Hibram Card",
+      "image": "cards/4441.png",
+      "description": [
+        "Magic damage +6%.",
+        "_______________________",
+        "Type: Card",
+        "Compound on: Shoes",
+        "Weight: 1"
+      ]
     }
   },
   "equipment": {
@@ -16536,6 +16740,10 @@
       "18903": {
         "m": "parts/equip/acc_18903_m.json",
         "f": "parts/equip/acc_18903_f.json"
+      },
+      "5022": {
+        "m": "parts/equip/acc_5022_m.json",
+        "f": "parts/equip/acc_5022_f.json"
       }
     },
     "weapons": {

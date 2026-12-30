@@ -9,7 +9,7 @@ const game = new URL("../ro-survivors-frontend-2026-12-02/", import.meta.url);
 
 // Runs inside the game's bundle, which is why it may use the bundle's names.
 // facts: lines added to a Wiki passage, by "chapter:key". docs: passages of their own.
-/* global extensions Lk Fi x$ k$ Rc L5 southGateServices uiText Zr xh Wl tI oI ki As G7 du KNIGHTS_ID KNIGHTS_HINT PRISON_ID PRISON_HINT ABYSS_ID ABYSS_HINT SPHINX_ID SPHINX_HINT TURTLE_ID TURTLE_HINT raidJobHint Ri sK eK o8 expeditionBossHpTags Ae Zt We pt Xe jr qi dg $n It we Ue Is d S kt jt uu kn ig ry un wn n8 e8 _u t8 TL Vo Jd ua _e La kl Dr An ej xn pV isRaidStage stageEnemyDefinition */
+/* global extensions Lk Fi x$ k$ Rc L5 southGateServices uiText Zr xh Wl tI oI ki As G7 du KNIGHTS_ID KNIGHTS_HINT PRISON_ID PRISON_HINT ABYSS_ID ABYSS_HINT SPHINX_ID SPHINX_HINT TURTLE_ID TURTLE_HINT ICE_ID ICE_HINT raidJobHint Ri sK eK o8 expeditionBossHpTags Ae Zt We pt Xe jr qi dg $n It we Ue Is d S kt jt uu kn ig ry un wn n8 e8 _u t8 TL Vo Jd ua _e La kl Dr An ej xn pV isRaidStage stageEnemyDefinition */
 export function gameData({ looks, squares }) {
   const facts = {}, docs = [];
   const fact = (id, ...lines) => { for (const line of lines) if (line) (facts[id] ??= []).push(line); };
@@ -34,6 +34,16 @@ export function gameData({ looks, squares }) {
     if (!def.boss) return { rolls: 0, items: [...byName].map(([name, rows]) => [name, 1 - rows.reduce((none, row) => none * (1 - Math.min(1, ry(row.id, row.rate, false) * 2)), 1)]) };
     const weights = table.map(row => [row.id, ry(row.id, row.rate, true)]), sum = weights.reduce((total, [, weight]) => total + weight, 0);
     const chance = def.gearRollChance ?? 1 - weights.reduce((none, [, weight]) => none * (1 - Math.min(1, weight)), 1), rolls = Math.max(1, def.lootRolls ?? 1);
+    if (def.uniqueLoot) {
+      // Each successful roll takes its item off the table, which starts over once it is empty.
+      const missed = (name, left, pool) => {
+        if (!left) return 1;
+        const total = pool.reduce((all, [, weight]) => all + weight, 0);
+        return (1 - chance) * missed(name, left - 1, pool) + chance * pool.reduce((none, row) => label(row[0]) === name ? none :
+          none + row[1] / total * missed(name, left - 1, pool.length > 1 ? pool.filter(other => other !== row) : weights), 0);
+      };
+      return { rolls, any: 1 - (1 - chance) ** rolls, items: [...byName].map(([name]) => [name, 1 - missed(name, rolls, weights)]) };
+    }
     return { rolls, any: 1 - (1 - chance) ** rolls, items: [...byName].map(([name, rows]) => [name, 1 - (1 - chance * rows.reduce((total, row) => total + ry(row.id, row.rate, true), 0) / sum) ** rolls]) };
   }
   if (Dr(An) !== 1) throw Error("The default difficulty changes drop rates");
@@ -159,7 +169,7 @@ export function gameData({ looks, squares }) {
     `掉卡率：普怪與菁英怪每隻 ${percent(kl.mob)}，頭目 ${percent(kl.boss)}。一般遠征的「模式」選「簡單」時，普怪 ${percent(kl.mob * Lk)}，頭目不掉卡。`,
     "掉裝率：每件裝備、每種魔物不同，請看各關卡的裝備掉落率。普怪約 0.09%～0.3%，頭目高得多。",
     `寵物蛋：多數魔物 ${percent(un(false))}，頭目 ${percent(un(true))}。帳號已有的寵物不會再掉蛋。`,
-    `能提高掉落機率的只有難度滑桿與大型遠征的難度。滑桿全滿時，單人 ×${round(solo, 2)}（普怪掉卡 ${percent(kl.mob * solo)}、頭目 ${percent(kl.boss * solo)}），組隊 ×${round(group, 2)}（頭目 ${percent(kl.boss * group)}）。五個滑桿的加成相同，但「敵人數量」還會讓怪物變多，擊殺更多就判定更多次。`,
+    `能提高掉落機率的只有難度滑桿與大型遠征的難度。滑桿全滿時，單人 ×${round(solo, 2)}（普怪掉卡 ${percent(kl.mob * solo)}、頭目 ${percent(kl.boss * solo)}），組隊 ×${round(group, 2)}（頭目 ${percent(kl.boss * group)}）。「敵人數量」單人最高 500%，組隊最高 350%。只調這個滑桿時，350% 的戰利品倍率為 ×1.3，之後每增加 50 個百分點再加 0.05，500% 時為 ×1.45。擊殺更多怪物也會增加掉落判定次數。`,
     "尋寶率只提高裝備的品質，不會提高掉落機率。LUK 等素質、裝備與卡片也不會提高掉寶、掉卡或掉裝機率。",
     `普怪掉卡 ${percent(kl.mob)} 時，擊殺 ${kills(kl.mob)[0]} 隻約有一半機會拿到，${kills(kl.mob)[1]} 隻約九成。頭目 ${percent(kl.boss)} 時是 ${kills(kl.boss)[0]} 隻與 ${kills(kl.boss)[1]} 隻。每次擊殺獨立計算，沒有保底。`].join("\n") });
   docs.push({ section: "online", entry: "掉落與選卡", path: ["組隊", "人數與獎勵"], id: "online:rules", words: ["組隊:"], title: "組隊人數對怪物、經驗與掉寶的影響", text: ["一般遠征與單人相比：",
@@ -180,10 +190,10 @@ export function gameData({ looks, squares }) {
   for (const [color, lines] of pictures) table(`monsters:look-${color}`, "monsters", `${color}色的魔物`, ["魔物圖鑑", "依外觀"], uu([...homes.keys()][0]), [...new Set(lines)], ["外觀:"]);
 
   // Both squares, from where the game puts everyone.
-  const people = [{ id: "captain", name: d("Capitán de expediciones") }, ...southGateServices(null, () => {}, [], { id: "postman", name: d("Cartero") }, extensions.townNpcs), { id: "tower", name: d("Guardián de la Torre") }, { id: "skilltest", name: uiText("技能測試場") }];
-  const uses = { vendor: "賣掉裝備與卡片換卡普拉點數、購買精煉礦石", armory: "買武器、逛收藏商店", smith: "精煉裝備", jeweler: "粉碎、製作與鑲嵌寶石", chronicle: "看成就、用事蹟點數解鎖能力", petkeeper: "買寵物配件、進化寵物", presets: "儲存與切換整套素質、天賦、裝備、卡片與外觀",
+  const people = [{ id: "captain", name: d("Capitán de expediciones") }, ...southGateServices(squares.gacha, null, () => {}, [], { id: "postman", name: d("Cartero") }, extensions.townNpcs), { id: "tower", name: d("Guardián de la Torre") }, { id: "skilltest", name: uiText("技能測試場") }];
+  const uses = { vendor: "賣掉裝備與卡片換卡普拉點數、購買精煉礦石", armory: "買武器、逛收藏商店", smith: "精煉裝備", jeweler: "粉碎、製作與鑲嵌寶石", chronicle: "看成就、解鎖技能封印與抽卡特權", petkeeper: "買寵物配件、進化寵物", presets: "儲存與切換整套素質、天賦、裝備、卡片與外觀",
     stylist: "免費換髮型、髮色與染色", librarian: "看 Wiki、問 AI 圖書館員", postman: "收信、看公告、領附件、寫信給管理員", festival: "參加燈籠節、轉扭蛋", xmas: "開聖誕禮物、做許願襪、前往薑餅城", event: "特殊副本、世界王與螞蟻地獄、哥布靈營地防衛戰",
-    captain: "單人選關、續玩、組隊與快速組隊", "pk-arena": "報名 PK 場", tower: "挑戰無盡之塔", skilltest: "測試技能傷害" };
+    captain: "單人選關、續玩、組隊與快速組隊", "pk-arena": "報名 PK 場", "card-gacha": "用未鑲嵌的卡片和卡普拉點數抽卡", tower: "挑戰無盡之塔", skilltest: "測試技能傷害" };
   const side = (n, more, less) => Math.abs(n) < 1 ? "" : `${n > 0 ? more : less} ${Math.round(Math.abs(n))} 格`, spot = (x, y, up, down) => [side(x, "右", "左"), side(y, down, up)].filter(Boolean).join("、") || "旁邊";
   const { south, arrival, fountain } = squares;
   docs.push({ section: "plaza", entry: "廣場與南門", path: ["普隆德拉廣場與南門", "NPC 位置"], id: "plaza:npcs", words: ["NPC:"], title: "所有 NPC 的位置與用途", text: ["靠近 NPC 後按交談鍵，或直接點選。位置都從你剛抵達該廣場時站的地方算起，格數為約略值。鏡頭轉動過的話，方向會跟著改變。南門的上方是城門。",
@@ -277,7 +287,7 @@ export function gameData({ looks, squares }) {
   table("progress:job-exp", "progress", "職業等級每一級所需經驗", ["等級", "經驗表"], "兩種不同的等級", steps(50, level => xh(level, {})), ["經驗:職業"]);
 
   // What to bring to a stage, from the traits of everything that appears there.
-  const hints = { [KNIGHTS_ID]: KNIGHTS_HINT, [PRISON_ID]: PRISON_HINT, [ABYSS_ID]: ABYSS_HINT, [SPHINX_ID]: SPHINX_HINT, [TURTLE_ID]: TURTLE_HINT };
+  const hints = { [KNIGHTS_ID]: KNIGHTS_HINT, [PRISON_ID]: PRISON_HINT, [ABYSS_ID]: ABYSS_HINT, [SPHINX_ID]: SPHINX_HINT, [TURTLE_ID]: TURTLE_HINT, [ICE_ID]: ICE_HINT };
   for (const stage of stages) {
     const name = stageName(stage), here = inStage(stage).filter(id => jr[id]), mobs = here.filter(id => !Xe[id].boss), bosses = here.filter(id => Xe[id].boss);
     const count = (ids, keysOf, names) => [...Map.groupBy(ids.flatMap(id => keysOf(jr[id]).map(key => [key, id])), ([key]) => key)].sort((a, b) => b[1].length - a[1].length).map(([key, list]) => `${d(names[key])} ${list.length} 種（${list.map(([, id]) => uu(id)).join("、")}）`).join("；");
@@ -309,7 +319,7 @@ export function gameData({ looks, squares }) {
   } finally { ki = tab; }
 
   const tanks = Map.groupBy(["swordsman", "knight", "crusader", "merchant", "blacksmith", "alchemist", "acolyte", "priest", "monk", "mage", "wizard", "sage", "archer", "hunter", "thief", "assassin"], id => raidJobHint({ job: id }));
-  docs.push({ section: "special", entry: "螞蟻地獄｜世界王與副本王", path: ["特殊副本", "團隊職責"], id: "special:raid-roles", words: ["坦克:"], title: "團隊副本的坦克姿態與職業提示", text: ["坦克姿態：傷害 -20%、承受傷害 -15%、仇恨 ×5。王會追擊仇恨最高的人。",
+  docs.push({ section: "special", key: "abyss-raid", entry: "大型遠征・深淵湖地下洞穴", path: ["特殊副本", "團隊職責"], id: "special:raid-roles", words: ["坦克:"], title: "團隊副本的坦克姿態與職業提示", text: ["坦克姿態：傷害 -20%、承受傷害 -15%、仇恨 ×5。王會追擊仇恨最高的人。",
     ...[...tanks].map(([hint, ids]) => `${ids.map(jobName).join("、")}：${hint}`)].join("\n") });
 
   // The game's own quality rolls, run over the whole range of the random number.
@@ -358,13 +368,13 @@ async function modes({ monsters, jobs }) {
   const { ABYSS_LEVELS } = await import(new URL("standalone-abyss-lake.js", game));
   const war = await import(new URL("standalone-guild-war-rules.js", game)), defense = await import(new URL("standalone-tower-defense-rules.js", game));
   const roles = { vanguard: "先鋒", guard: "近衛", defender: "重裝", specialist: "特種", sniper: "狙擊", caster: "術師", medic: "醫療" }, time = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
-  const arena = { section: "pvp", entry: "快速對戰與指定邀戰", path: ["PvP", "PK 場"] }, siege = { section: "war", entry: "天賦與制式裝備", path: ["公會戰", "制式裝備"] };
-  const camp = { section: "special", entry: "螞蟻地獄｜世界王與副本王", path: ["特殊副本", "哥布靈營地防衛戰"] };
+  const arena = { section: "pvp", key: "pk", entry: "PK 場", path: ["PvP", "PK 場"] }, siege = { section: "war", entry: "天賦與制式裝備", path: ["公會戰", "制式裝備"] };
+  const camp = { section: "special", key: "goblin-camp", entry: "哥布靈營地防衛戰", path: ["特殊副本", "哥布靈營地防衛戰"] };
   // Three kinds share the name of one goblin.
   const called = enemy => `${monsters[enemy.monster]}（HP ${enemy.hp.toLocaleString("en-US")}）`;
   const kinds = Object.entries(defense.ENEMIES), paths = { north: "北路", south: "南路", northAir: "北側空中", southAir: "南側空中" };
   return [
-    { section: "online", entry: "掉落與選卡", path: ["組隊", "大型遠征"], id: "online:raid-levels", words: ["組隊:", "掉寶:"], title: "大型遠征各難度的強度與掉寶倍率", text: ["深淵湖地下洞穴大型遠征，與單人相比：",
+    { section: "special", key: "abyss-raid", entry: "大型遠征・深淵湖地下洞穴", path: ["特殊副本", "大型遠征"], id: "online:raid-levels", words: ["組隊:", "掉寶:"], title: "大型遠征各難度的強度與掉寶倍率", text: ["深淵湖地下洞穴大型遠征，與單人相比：",
       ...ABYSS_LEVELS.map(({ name, note, count, hp, boss, damage, loot, rolls }) => `${name}（${note}）：掉落機率 ×${loot}${rolls ? `，頭目裝備多判定 ${rolls} 次` : ""}；怪物數量 ×${count}、普怪 HP ×${hp}、頭目 HP ×${boss}、傷害 ×${damage}。`),
       `普怪掉卡率再除以怪物數量 ${ABYSS_LEVELS[0].count}。裝備與卡片每人各得一份。`].join("\n") },
     { ...arena, id: "pvp:pk-arena", title: "PK 場", alias: "PK場", text: [
@@ -421,7 +431,7 @@ async function messages() {
     ["guild", "加入或建立公會", "公會", ["standalone-guilds.js", "standalone-guild-emblem-editor.js"]], ["war", "戰前準備", "公會戰", ["standalone-guild-war.js", "standalone-guild-war-loadout.js"]],
     ["friends", "建立好友名單", "好友與聊天", ["standalone-friends.js", "standalone-town-friends.js", "standalone-town-chat.js", "standalone-town-rooms.js", "standalone-whisper-panel.js", "standalone-party-chat.js"]],
     ["pvp", "快速對戰與指定邀戰", "對戰", ["standalone-town-pvp.js", "standalone-pvp.js", "standalone-duel.js", "standalone-pvp-builds.js", "extensions/pk-arena/arena.js", "extensions/pk-arena/panel.js"]],
-    ["saves", "換機與同步", "登入與存檔", ["cloud-save.js", "save-transfer.js", "save-storage.js", "save-code-ui.js", "official-auth.js"]], ["special", "螞蟻地獄｜世界王與副本王", "世界王與特殊副本", ["standalone-world-boss.js", "standalone-tower-defense.js"]]];
+    ["saves", "換機與同步", "登入與存檔", ["cloud-save.js", "save-transfer.js", "save-storage.js", "save-code-ui.js", "official-auth.js"]], ["special", "世界王與副本王", "世界王與特殊副本", ["standalone-world-boss.js", "standalone-tower-defense.js"]]];
   return Promise.all(places.map(async ([section, entry, name, files]) => {
     const found = new Set();
     for (const file of files) for (const [, text] of (await readFile(new URL(file, game), "utf8")).matchAll(/"([^"\\\n]*\p{Script=Han}[^"\\\n]*。)"/gu))
@@ -434,9 +444,12 @@ async function messages() {
 export async function pageInput(main) {
   const { TOWN_PLAZA_LAYOUT: south, TOWN_ARRIVAL } = await import(new URL("standalone-town-services.js", game)), { XMAS_NPC } = await import(new URL("standalone-xmas.js", game));
   const fountain = Object.fromEntries([...main.matchAll(/\bce\.addNpc\("(\w+)",.*?\), ?(-?\d+), ?(-?\d+), ?\d, ?\(/g), ...main.matchAll(/\.addAvatarNpc\("(event)",.*?,(-?\d+),(-?\d+),\d,\(/g)].map(([, id, x, y]) => [id, [Number(x), Number(y)]]));
+  const gachaSource = await readFile(new URL("standalone-card-gacha.js", game), "utf8"), { cardGachaName } = await import(new URL("standalone-card-gacha.js", game));
+  const gacha = { id: "card-gacha", name: cardGachaName((es, en, zh) => zh) };
+  fountain[gacha.id] = /lobby\.addNpc\(id, sheet, name, action, (-?\d+), (-?\d+),/.exec(gachaSource).slice(1, 3).map(Number);
   fountain.arrival = Number(/\[this\.player\.x,this\.player\.y\]=this\.spot\(0,(\d+)\)/.exec(main)[1]);
   if (Object.keys(fountain).length < 15) throw Error("The fountain square's NPCs were not found");
-  return { looks: JSON.parse(await readFile(new URL("guide-looks.json", import.meta.url), "utf8")), squares: { south, arrival: TOWN_ARRIVAL.y, fountain: { ...fountain, xmas: [XMAS_NPC.x, XMAS_NPC.y] } } };
+  return { looks: JSON.parse(await readFile(new URL("guide-looks.json", import.meta.url), "utf8")), squares: { gacha, south, arrival: TOWN_ARRIVAL.y, fountain: { ...fountain, xmas: [XMAS_NPC.x, XMAS_NPC.y] } } };
 }
 
 export async function extraDocs(data, entries) {
